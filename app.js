@@ -160,8 +160,7 @@ async function fetchWikiPhoto(title) {
     const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${title}`);
     if (!res.ok) { photoCache[title] = null; return null; }
     const data = await res.json();
-    let url = data.thumbnail?.source || null;
-    if (url) url = url.replace(/\/\d+px-/, '/320px-');
+    const url = data.thumbnail?.source || null;
     photoCache[title] = url;
     return url;
   } catch { photoCache[title] = null; return null; }
@@ -472,11 +471,11 @@ function renderResult() {
       const img = document.getElementById('player-photo');
       const placeholder = document.getElementById('photo-placeholder');
       if (img && url) {
-        img.src = url;
         img.onload = () => {
           img.style.display = 'block';
           if (placeholder) placeholder.style.display = 'none';
         };
+        img.src = url;
       }
     });
   }
